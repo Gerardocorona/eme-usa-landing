@@ -126,6 +126,16 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 12px 28
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .verify { color: var(--note-ink); background: var(--note-bg); border-radius: 4px; padding: 0 4px; font-size: .8em; }
 @media (prefers-reduced-motion: no-preference) { .main-img img { transition: opacity .2s; } }
+.thumbs { grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.packs { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.packs legend { font-size: .85rem; color: var(--muted); margin-bottom: 6px; padding: 0; }
+.packs label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.packs label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.packs input { accent-color: var(--ink); width: 18px; height: 18px; flex: none; }
+.packs .pk { flex: 1; display: grid; gap: 2px; }
+.packs .pk small { color: var(--muted); font-size: .85rem; }
+.packs em { font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+.packs .pt { font-weight: 600; font-variant-numeric: tabular-nums; }
 /* 12-nov-2026: en móvil, título, precio y botón antes que las fotos (Clarity: visitas de 1-4 s sin ver el precio). */
 @media (max-width: 820px) {
   .hero .wrap { display: flex; flex-direction: column; gap: 14px; padding-block: 16px 40px; }
@@ -155,8 +165,8 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 <main>
 <section class="hero"><div class="wrap">
   <div class="gallery">
-    <div class="main-img"><img id="mainImg" src="img/f1.jpg" alt="Walk-Behind Push Floor Sweeper"></div>
-    <div class="thumbs" role="group" aria-label="Product photos"><button type="button" data-src="img/f1.jpg" data-alt="Walk-Behind Push Floor Sweeper" aria-current="true"><img src="img/f1.jpg" alt=""></button><button type="button" data-src="img/f2.jpg" data-alt="Walk-Behind Push Floor Sweeper" aria-current="false"><img src="img/f2.jpg" alt=""></button><button type="button" data-src="img/f3.jpg" data-alt="Walk-Behind Push Floor Sweeper" aria-current="false"><img src="img/f3.jpg" alt=""></button><button type="button" data-src="img/f4.jpg" data-alt="Walk-Behind Push Floor Sweeper" aria-current="false"><img src="img/f4.jpg" alt=""></button></div>
+    <div class="main-img"><img id="mainImg" src="img/f1.jpg" alt="Push floor sweeper with 25.6-inch path and 5-gallon bin"></div>
+    <div class="thumbs" role="group" aria-label="Product photos"><button type="button" data-src="img/f1.jpg" data-alt="Push floor sweeper with 25.6-inch path and 5-gallon bin" aria-current="true"><img src="img/f1.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f2.jpg" data-alt="Sweeping a driveway while walking" aria-current="false"><img src="img/f2.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f3.jpg" data-alt="Sweeping a patio standing up, no dustpan" aria-current="false"><img src="img/f3.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f4.jpg" data-alt="Sweeping dust and sawdust in a garage" aria-current="false"><img src="img/f4.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f5.jpg" data-alt="Side brush cleaning along an edge" aria-current="false"><img src="img/f5.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f6.jpg" data-alt="Quiet sweeping early in the morning" aria-current="false"><img src="img/f6.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f7.jpg" data-alt="Lifting out the 5-gallon bin to empty it" aria-current="false"><img src="img/f7.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f8.jpg" data-alt="Sweeper folded for storage" aria-current="false"><img src="img/f8.jpg" alt="" loading="lazy"></button><button type="button" data-src="img/f9.jpg" data-alt="Dimensions: 41.7 in tall, 25.6 in sweeping width" aria-current="false"><img src="img/f9.jpg" alt="" loading="lazy"></button></div>
   </div>
   <div class="buy">
     <span class="eyebrow">Manual Push Sweeper · No Power Needed</span>
@@ -164,6 +174,11 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
     <div class="price">$199.99<small>Free US shipping</small></div>
     <p class="lede">Push it like a stroller and it sweeps as it rolls. Two side brushes pull dust, sawdust and grit from a 25.6-inch path into a 5-gallon bin, with no cord, no battery and no fuel. Made for driveways, garages, patios and walkways.</p>
     <div class="cta">
+      <fieldset class="packs"><legend>Choose your pack</legend>
+        <label><input type="radio" name="pack" value="1" data-url="https://buy.stripe.com/5kQ5kC47Lbe15yH3ffes00g" data-total="199.99" checked><span class="pk"><span><b>1 sweeper</b></span><small>Free US shipping</small></span><span class="pt">$199.99</span></label>
+        <label><input type="radio" name="pack" value="2" data-url="https://buy.stripe.com/bJeaEWfQt2Hvd193ffes00h" data-total="349.99"><span class="pk"><span><b>2 sweepers</b> <em>Most popular</em></span><small>$175.00 each · you save $49.99</small></span><span class="pt">$349.99</span></label>
+        <label><input type="radio" name="pack" value="4" data-url="https://buy.stripe.com/6oUeVc5bPgyl5yHaHHes00i" data-total="649.99"><span class="pk"><span><b>4 sweepers</b> <em>Best value</em></span><small>$162.50 each · you save $149.97</small></span><span class="pt">$649.99</span></label>
+      </fieldset>
       <a id="buy" class="buy-btn" href="https://buy.stripe.com/5kQ5kC47Lbe15yH3ffes00g">Buy now · $199.99</a>
       <p>Secure checkout by Stripe. You choose at checkout: Gray Black.</p>
     </div>
@@ -214,6 +229,12 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
     b.addEventListener('click', function () {
       document.getElementById('colorName').textContent = b.dataset.color;
       document.querySelectorAll('.swatches button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  var buy = document.getElementById('buy');
+  document.querySelectorAll('input[name="pack"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      buy.href = r.dataset.url; buy.textContent = 'Buy now · $' + r.dataset.total;
     });
   });
 })();
