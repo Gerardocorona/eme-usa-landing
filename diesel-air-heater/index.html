@@ -749,7 +749,35 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     </div>
 
     <div class="cta">
-      <a id="buy" class="buy-btn" href="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k">Buy now · $249.99</a>
+      <fieldset class="packs"><legend>Choose your pack</legend>
+        <label>
+          <input type="radio" name="pack" value="1" data-url="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k" data-total="249.99" data-label="1 heater" checked>
+          <span class="pk">
+            <span class="pk-top"><b>1 heater</b></span>
+            <small>Free US shipping · For your shop, garage or camper</small>
+          </span>
+          <span class="pt">$249.99</span>
+        </label>
+        <label>
+          <input type="radio" name="pack" value="2" data-url="https://buy.stripe.com/5kQaEWcEhci5d19033es00l" data-total="439.99" data-label="2 heaters">
+          <span class="pk">
+            <span class="pk-top"><b>2 heaters</b> <em>Most popular</em></span>
+            <small>~$220.00 each · you save $59.99</small>
+            <span class="use-note">One for the shop &amp; one for the camper or the blind, or split with a hunting buddy</span>
+          </span>
+          <span class="pt">$439.99</span>
+        </label>
+        <label>
+          <input type="radio" name="pack" value="4" data-url="https://buy.stripe.com/fZufZgdIl0znbX5dTTes00m" data-total="809.99" data-label="4 heaters">
+          <span class="pk">
+            <span class="pk-top"><b>4 heaters</b> <em class="best">Best value</em></span>
+            <small>~$202.50 each · you save $189.97</small>
+            <span class="use-note">For ranches, hunting camps, crews or several outbuildings</span>
+          </span>
+          <span class="pt">$809.99</span>
+        </label>
+      </fieldset>
+      <a id="buy"class="buy-btn" href="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k">Buy now · $249.99</a>
       <p class="cta-meta">Encrypted checkout via Stripe · Remote control included.</p>
       <div class="trust-row">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>US Warehouse</span>
