@@ -16,18 +16,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Tema único claro (decisión de Gerardo, 1-nov-2026). Rediseño UX/CRO residencial ficha 510 (7-dic-2026). */
+/* Tema único claro (decisión de Gerardo, 1-nov-2026). Rediseño UX/CRO ficha 539 calefactor diésel (8-dic-2026). */
 :root {
   color-scheme: light;
-  --bg: #F6F7FA;
+  --bg: #F6F7F9;
   --surface: #FFFFFF;
-  --surface-alt: #EEF1F7;
-  --ink: #1C2540;
-  --muted: #515B76;
-  --line: #D5DBE7;
-  --accent: #A8540F;       /* WCAG AA > 5.1:1 con texto blanco */
-  --accent-hover: #8F460B;
-  --accent-soft: #FFF3E6;
+  --surface-alt: #ECEFF5;
+  --ink: #1A2338;
+  --muted: #4E5872;
+  --line: #D4DAE6;
+  --accent: #A84B0D;       /* WCAG AA 5.72:1 con texto blanco */
+  --accent-hover: #8C3D09;
+  --accent-soft: #FFF2E6;
   --accent-ink: #FFFFFF;
   --ok: #1B6840;
   --ok-bg: #EAF5EF;
@@ -35,12 +35,12 @@
   --no: #6E3434;
   --no-bg: #F8EFEF;
   --no-line: #E5CACA;
-  --note-bg: #FFF4E6;
-  --note-ink: #7A4A12;
+  --note-bg: #FFF5E5;
+  --note-ink: #75460E;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --radius: 14px;
-  --shadow: 0 8px 24px rgba(28, 37, 64, 0.06);
+  --shadow: 0 8px 24px rgba(26, 35, 56, 0.06);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -71,37 +71,54 @@ a { color: inherit; }
 .preview .wrap { padding-block: 8px; }
 .verify { color: var(--note-ink); background: var(--note-bg); border: 1px solid #E8CFA8; border-radius: 4px; padding: 1px 5px; font-size: .78em; font-weight: 600; }
 
-.ship { background: var(--ink); color: #F6F7FA; font-size: .84rem; letter-spacing: .015em; text-align: center; font-weight: 500; }
+.ship { background: var(--ink); color: #F6F7F9; font-size: .84rem; letter-spacing: .015em; text-align: center; font-weight: 500; }
 .ship .wrap { padding-block: 9px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
 .ship span { white-space: nowrap; }
 
-header { background: rgba(246, 247, 250, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+header { background: rgba(246, 247, 249, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 11px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
-.brand img { height: 30px; width: auto; display: block; }
-header nav { display: flex; gap: 18px; font-size: .9rem; font-weight: 500; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
+.brand img { height: 29px; width: auto; display: block; }
+header nav { display: flex; gap: 18px; font-size: .9rem; font-weight: 600; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
 header nav::-webkit-scrollbar { display: none; }
 header nav a { text-decoration: none; white-space: nowrap; padding-block: 4px; transition: color .15s; }
 header nav a:hover { color: var(--ink); }
 
-/* HERO */
+/* HERO: Single accessible <h1> placed via CSS Grid on both Desktop & Mobile */
 .hero .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 38px;
+  column-gap: 38px;
+  row-gap: 9px;
   align-items: start;
-  padding-block: 20px 48px;
+  padding-block: 14px 44px;
 }
-.mobile-head { display: none; }
-
 .gallery {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   display: grid;
-  gap: 12px;
+  gap: 10px;
   align-content: start;
   min-width: 0;
   position: sticky;
-  top: 72px;
+  top: 68px;
 }
+.hero-head {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.buy {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
 .stage {
   position: relative;
   background: var(--surface);
@@ -111,7 +128,7 @@ header nav a:hover { color: var(--ink); }
   aspect-ratio: 1;
   box-shadow: var(--shadow);
 }
-.stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage img { width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; display: block; }
 @media (prefers-reduced-motion: no-preference) { .stage img { transition: opacity .18s ease; } }
 
 .gal-nav {
@@ -122,13 +139,13 @@ header nav a:hover { color: var(--ink); }
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.93);
   color: var(--ink);
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(28, 37, 64, 0.12);
-  transition: background .15s, transform .15s;
+  box-shadow: 0 2px 8px rgba(26, 35, 56, 0.12);
+  transition: background .15s;
 }
 .gal-nav:hover { background: var(--surface); }
 .gal-nav.prev { left: 10px; }
@@ -139,7 +156,7 @@ header nav a:hover { color: var(--ink); }
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background: rgba(28, 37, 64, 0.82);
+  background: rgba(26, 35, 56, 0.84);
   color: #FFFFFF;
   font-size: .78rem;
   font-weight: 600;
@@ -151,7 +168,7 @@ header nav a:hover { color: var(--ink); }
 .thumbs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
 .thumbs button {
   padding: 0;
@@ -161,7 +178,7 @@ header nav a:hover { color: var(--ink); }
   background: var(--surface);
   cursor: pointer;
   aspect-ratio: 1;
-  transition: border-color .15s, transform .15s;
+  transition: border-color .15s;
 }
 .thumbs button:hover { border-color: var(--muted); }
 .thumbs button[aria-current="true"] {
@@ -170,22 +187,19 @@ header nav a:hover { color: var(--ink); }
 }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* BUY COLUMN */
-.buy { display: grid; gap: 13px; align-content: start; min-width: 0; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: .75rem;
+  font-size: .74rem;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--accent);
 }
-.buy h1 { font-size: clamp(1.85rem, 3.3vw, 2.45rem); font-weight: 700; letter-spacing: -0.015em; }
-.subhead { font-size: 1rem; color: var(--ink); font-weight: 600; line-height: 1.38; }
-.price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px; }
-.price { font-family: var(--display); font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.hero-head h1 { font-size: clamp(1.8rem, 3.2vw, 2.38rem); font-weight: 700; letter-spacing: -0.015em; }
+.price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.price { font-family: var(--display); font-size: 1.88rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
 .ship-pill {
   display: inline-flex;
   align-items: center;
@@ -195,27 +209,26 @@ header nav a:hover { color: var(--ink); }
   border: 1px solid var(--ok-line);
   border-radius: 999px;
   padding: 4px 11px;
-  font-size: .82rem;
+  font-size: .81rem;
   font-weight: 600;
 }
+.subhead { font-size: .99rem; color: var(--ink); font-weight: 600; line-height: 1.38; }
+.lede { color: var(--muted); font-size: .93rem; max-width: 54ch; line-height: 1.48; }
 
-.lede { color: var(--muted); font-size: .96rem; max-width: 52ch; }
-
-/* 4 QUICK SPEC PILLS */
 .quick-specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 .qspec {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 9px 12px;
-  font-size: .86rem;
+  padding: 8px 11px;
+  font-size: .84rem;
   font-weight: 600;
 }
 .qspec svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); stroke-width: 2; fill: none; }
@@ -223,20 +236,20 @@ header nav a:hover { color: var(--ink); }
 /* PACKS & CTA */
 .cta {
   display: grid;
-  gap: 10px;
+  gap: 9px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 14px;
+  padding: 13px;
   box-shadow: var(--shadow);
 }
-.packs { border: 0; padding: 0; margin: 0; display: grid; gap: 7px; }
-.packs legend { font-size: .82rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; padding: 0; text-transform: uppercase; letter-spacing: .04em; }
+.packs { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.packs legend { font-size: .8rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; padding: 0; text-transform: uppercase; letter-spacing: .04em; }
 .packs label {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 8px 11px;
   border: 1.5px solid var(--line);
   border-radius: 11px;
   background: var(--bg);
@@ -249,14 +262,14 @@ header nav a:hover { color: var(--ink); }
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
-.packs input { accent-color: var(--ink); width: 18px; height: 18px; flex: none; margin-top: 3px; }
-.packs .pk { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.packs input { accent-color: var(--ink); width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.packs .pk { flex: 1; display: grid; gap: 1px; min-width: 0; }
 .packs .pk-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.packs .pk small { color: var(--muted); font-size: .83rem; line-height: 1.35; }
-.packs .pk .use-note { color: var(--ink); font-size: .8rem; opacity: .82; }
+.packs .pk small { color: var(--muted); font-size: .81rem; line-height: 1.32; }
+.packs .pk .use-note { color: var(--ink); font-size: .78rem; opacity: .84; line-height: 1.3; }
 .packs em {
   font-style: normal;
-  font-size: .7rem;
+  font-size: .69rem;
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -267,7 +280,7 @@ header nav a:hover { color: var(--ink); }
   white-space: nowrap;
 }
 .packs em.best { background: var(--accent); }
-.packs .pt { font-family: var(--display); font-weight: 700; font-size: 1.12rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.packs .pt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .buy-btn {
   display: flex;
@@ -276,27 +289,27 @@ header nav a:hover { color: var(--ink); }
   gap: 8px;
   text-align: center;
   text-decoration: none;
-  padding: 16px 20px;
+  padding: 15px 20px;
   border-radius: 12px;
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   letter-spacing: .01em;
-  box-shadow: 0 4px 14px rgba(168, 84, 15, 0.25);
+  box-shadow: 0 4px 14px rgba(168, 75, 13, 0.24);
   transition: background .15s, transform .1s;
 }
 .buy-btn:hover { background: var(--accent-hover); }
 .buy-btn:active { transform: translateY(1px); }
 
-.cta-meta { font-size: .82rem; color: var(--muted); text-align: center; line-height: 1.45; }
+.cta-meta { font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.4; }
 .trust-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid var(--line);
-  font-size: .79rem;
+  font-size: .78rem;
   font-weight: 600;
   color: var(--ink);
   text-align: center;
@@ -304,23 +317,24 @@ header nav a:hover { color: var(--ink); }
 .trust-row span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
 .trust-row svg { width: 15px; height: 15px; stroke: var(--ok); stroke-width: 2.3; fill: none; flex: none; }
 
-.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .93rem; color: var(--ink); }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: .91rem; color: var(--ink); }
 .facts li { display: flex; gap: 10px; align-items: baseline; }
 .facts li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translateY(-1px); }
 
 /* SECTIONS */
 section.band { border-top: 1px solid var(--line); }
 section.band.alt { background: var(--surface); }
-section.band .wrap { padding-block: 56px; display: grid; gap: 32px; }
-.sec-head { display: grid; gap: 10px; max-width: 64ch; }
-.sec-head .kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+section.band .wrap { padding-block: 54px; display: grid; gap: 30px; }
+.sec-head { display: grid; gap: 9px; max-width: 66ch; }
+.sec-head .kicker { font-size: .77rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
 .sec-head p { color: var(--muted); font-size: 1rem; }
 
-/* VIDEOS SECTION */
-.video-grid {
+/* VIDEO SPOTLIGHT + FUEL & SETUP CARDS */
+.vspot {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
 }
 .vcard {
   background: var(--surface);
@@ -337,12 +351,7 @@ section.band .wrap { padding-block: 56px; display: grid; gap: 32px; }
   background: #101524;
   overflow: hidden;
 }
-.vframe video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.vframe video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vplay {
   position: absolute;
   inset: 0;
@@ -355,13 +364,12 @@ section.band .wrap { padding-block: 56px; display: grid; gap: 32px; }
   place-items: center;
   cursor: pointer;
   padding: 0;
-  transition: background .2s;
 }
 .vplay span {
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  background: rgba(168, 84, 15, 0.95);
+  background: rgba(168, 75, 13, 0.95);
   display: grid;
   place-items: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -370,15 +378,64 @@ section.band .wrap { padding-block: 56px; display: grid; gap: 32px; }
 .vplay:hover span { transform: scale(1.07); background: var(--accent-hover); }
 .vplay svg { width: 24px; height: 24px; fill: currentColor; margin-left: 3px; }
 .vcard.playing .vplay { display: none; }
-.vmeta { padding: 14px 16px 16px; display: grid; gap: 4px; }
-.vmeta h3 { font-size: 1.02rem; }
-.vmeta p { font-size: .88rem; color: var(--muted); }
+.vmeta { padding: 13px 16px 15px; display: grid; gap: 3px; background: var(--bg); }
+.vmeta h3 { font-size: 1rem; }
+.vmeta p { font-size: .86rem; color: var(--muted); }
+
+.vpoints { display: grid; gap: 14px; }
+.vpoint {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
+}
+.vpoint-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.vpoint p { color: var(--muted); font-size: .93rem; }
+
+/* 3-STEP SETUP STRIP */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.step-num {
+  font-family: var(--display);
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.step-card p { color: var(--muted); font-size: .92rem; }
 
 /* 4 VISUAL FEATURE CARDS */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
 }
 .fcard {
   background: var(--surface);
@@ -390,7 +447,7 @@ section.band .wrap { padding-block: 56px; display: grid; gap: 32px; }
 }
 section.band.alt .fcard { background: var(--bg); }
 .fcard figure { margin: 0; aspect-ratio: 5 / 4; overflow: hidden; background: var(--surface-alt); }
-.fcard img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.fcard img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .fbody { padding: 20px 22px 22px; display: grid; gap: 8px; }
 .fnum {
   display: inline-flex;
@@ -405,9 +462,9 @@ section.band.alt .fcard { background: var(--bg); }
   font-weight: 700;
   font-size: .9rem;
 }
-.fbody p { color: var(--muted); font-size: .95rem; }
+.fbody p { color: var(--muted); font-size: .94rem; }
 
-/* HONEST DEBRIS GUIDE + COMPARISON TABLE */
+/* HONEST GUIDE + SAFETY + COMPARISON */
 .fit-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,26 +484,37 @@ section.band.alt .fcard { background: var(--bg); }
 .fit-card.no h3 { color: var(--no); }
 .fit-card ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: .94rem; color: var(--ink); }
 
+.safety {
+  background: var(--note-bg);
+  border: 1px solid #E8CFA8;
+  border-radius: 16px;
+  padding: 22px;
+  display: grid;
+  gap: 10px;
+}
+.safety h3 { color: var(--note-ink); display: flex; align-items: center; gap: 8px; }
+.safety ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: .94rem; color: var(--ink); }
+
 .comp-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
 }
-.comp { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 580px; }
-.comp th, .comp td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.comp thead th { background: var(--surface-alt); font-family: var(--display); font-size: .98rem; font-weight: 700; color: var(--ink); }
-.comp tbody th { font-weight: 600; color: var(--ink); width: 24%; }
+.comp { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 600px; }
+.comp th, .comp td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.comp thead th { background: var(--surface-alt); font-family: var(--display); font-size: .97rem; font-weight: 700; color: var(--ink); }
+.comp tbody th { font-weight: 600; color: var(--ink); width: 23%; }
 .comp tr:last-child th, .comp tr:last-child td { border-bottom: 0; }
 .comp .ours { background: #FFF9F2; font-weight: 600; color: var(--ink); border-left: 1px solid #F0D9B8; border-right: 1px solid #F0D9B8; }
 .comp thead .ours { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 .comp td { color: var(--muted); }
 
-/* DIMENSIONS & SPECS */
+/* SPECS & BOX CONTENTS */
 .specs-layout {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  gap: 32px;
+  gap: 30px;
   align-items: start;
 }
 .dim-card {
@@ -456,10 +524,18 @@ section.band.alt .fcard { background: var(--bg); }
   overflow: hidden;
   display: grid;
 }
-section.band.alt .dim-card { background: var(--bg); }
-.dim-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #FFFFFF; }
-.box-note { padding: 16px 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); display: grid; gap: 4px; }
-.box-note strong { color: var(--ink); }
+.dim-card img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #FFFFFF; }
+.box-note { padding: 18px 20px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); display: grid; gap: 8px; }
+.box-note strong { color: var(--ink); font-size: .98rem; }
+.box-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  font-size: .85rem;
+  color: var(--ink);
+}
 
 .specs {
   background: var(--surface);
@@ -468,14 +544,13 @@ section.band.alt .dim-card { background: var(--bg); }
   padding: 6px 20px;
   overflow-x: auto;
 }
-section.band.alt .specs { background: var(--bg); }
-.specs table { width: 100%; border-collapse: collapse; font-size: .94rem; }
-.specs th, .specs td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.specs table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.specs th, .specs td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .specs tr:last-child th, .specs tr:last-child td { border-bottom: 0; }
-.specs th { width: 38%; color: var(--muted); font-weight: 500; padding-right: 16px; }
+.specs th { width: 38%; color: var(--muted); font-weight: 500; padding-right: 14px; }
 .specs td { font-weight: 500; font-variant-numeric: tabular-nums; }
 
-/* POLICIES (Balanced 2x2 grid) */
+/* POLICIES */
 .policy {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -490,18 +565,19 @@ section.band.alt .specs { background: var(--bg); }
   gap: 8px;
   align-content: start;
 }
+section.band.alt .pcard { background: var(--bg); }
 .pcard-head { display: flex; align-items: center; gap: 10px; }
 .pcard-head svg { width: 20px; height: 20px; stroke: var(--accent); stroke-width: 2; fill: none; flex: none; }
 .pcard p { color: var(--muted); font-size: .93rem; }
 
 /* FAQ */
-.faq { display: grid; gap: 0; max-width: 800px; border-top: 1px solid var(--line); }
+.faq { display: grid; gap: 0; max-width: 820px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
   cursor: pointer;
-  padding: 17px 0;
+  padding: 16px 0;
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 1.01rem;
   list-style: none;
   display: flex;
   justify-content: space-between;
@@ -518,9 +594,9 @@ section.band.alt .specs { background: var(--bg); }
   flex: none;
 }
 .faq details[open] summary::after { content: "–"; }
-.faq details p { padding-bottom: 18px; color: var(--muted); max-width: 68ch; font-size: .95rem; }
+.faq details p { padding-bottom: 17px; color: var(--muted); max-width: 68ch; font-size: .94rem; }
 
-/* BOTTOM CTA BANNER */
+/* CLOSING CTA */
 .closing {
   background: var(--ink);
   color: #FFFFFF;
@@ -553,13 +629,13 @@ section.band.alt .specs { background: var(--bg); }
 .closing-btn:hover { background: var(--accent-hover); }
 
 /* FOOTER */
-footer { border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); padding-bottom: 76px; }
+footer { border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); padding-bottom: 78px; }
 footer .wrap { padding-block: 22px 10px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer .legal { margin: 0; padding-bottom: 18px; font-size: .83rem; color: var(--muted); }
 footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* STICKY BAR (Appears when main #buy button scrolls out of view) */
+/* STICKY BAR */
 .sticky-bar {
   position: fixed;
   left: 0;
@@ -569,7 +645,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 20px rgba(28, 37, 64, 0.08);
+  box-shadow: 0 -6px 20px rgba(26, 35, 56, 0.08);
   transform: translateY(110%);
   transition: transform .22s ease;
 }
@@ -583,7 +659,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   gap: 12px;
 }
 .sticky-info { display: grid; gap: 1px; min-width: 0; }
-.sticky-title { font-weight: 700; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sticky-title { font-weight: 700; font-size: .89rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sticky-sub { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sticky-btn {
   flex: none;
@@ -600,37 +676,26 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 }
 .sticky-btn:hover { background: var(--accent-hover); }
 
-/* MOBILE OPTIMIZATION: Both Price AND Product Photo visible in first viewport */
+/* MOBILE: Single accessible <h1> + Price + Main Gallery visible in first viewport, zero nav clipping */
 @media (max-width: 860px) {
   .ship .wrap { font-size: .78rem; gap: 4px 12px; }
   .ship .hide-sm { display: none; }
-  header .wrap { padding-block: 10px; }
-  header img { height: 26px; }
-  header nav { gap: 14px; font-size: .84rem; }
+  header .wrap { padding-block: 9px; gap: 8px; }
+  .brand img { height: 23px; }
+  header nav { gap: 11px; font-size: .8rem; }
 
   .hero .wrap {
     grid-template-columns: 1fr;
-    gap: 14px;
+    row-gap: 13px;
     padding-block: 14px 36px;
   }
-  .mobile-head {
-    display: grid;
-    gap: 6px;
-  }
-  .mobile-head h1, .mobile-head .m-title {
-    font-family: var(--display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.18;
-  }
-  .buy > .eyebrow,
-  .buy > h1,
-  .buy > .price-row {
-    display: none;
-  }
-  .gallery { position: static; gap: 8px; }
-  .stage { aspect-ratio: 1 / 1; max-height: 360px; }
-  .stage img { object-fit: contain; background: #FFFFFF; }
+  .hero-head { grid-column: 1; grid-row: 1; gap: 6px; }
+  .hero-head h1 { font-size: 1.52rem; line-height: 1.18; }
+  .hero-head .subhead { display: none; }
+  .gallery { grid-column: 1; grid-row: 2; position: static; gap: 8px; }
+  .buy { grid-column: 1; grid-row: 3; }
+
+  .stage { aspect-ratio: 1 / 1; max-height: 356px; }
   .thumbs {
     display: flex;
     overflow-x: auto;
@@ -642,35 +707,24 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   .thumbs button { flex: 0 0 62px; height: 62px; }
 
   .quick-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .qspec { padding: 8px 10px; font-size: .8rem; }
+  .qspec { padding: 8px 10px; font-size: .79rem; }
   .trust-row { grid-template-columns: 1fr; text-align: left; gap: 6px; }
   .trust-row span { justify-content: flex-start; }
 
   section.band .wrap { padding-block: 40px; gap: 24px; }
-  .video-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 14px;
-    padding-bottom: 6px;
-  }
-  .vcard { flex: 0 0 74%; max-width: 280px; scroll-snap-align: start; }
+  .vspot { grid-template-columns: 1fr; }
+  .vspot .vcard { max-width: 310px; margin: 0 auto; width: 100%; }
+  .steps-grid,
   .feature-grid,
   .fit-grid,
   .specs-layout,
-  .policy {
+  .policy,
+  .box-list {
     grid-template-columns: 1fr;
   }
   .closing { padding: 22px 20px; }
   .closing-btn { width: 100%; }
 }
-/* calefactor: fotos del proveedor cuadradas, se muestran enteras */
-.stage img { object-fit: contain; background: #FFFFFF; }
-.dim-card img { aspect-ratio: 1; object-fit: contain; }
-.fcard img { object-position: center; }
-.safety { background: var(--note-bg); border: 1px solid #E8CFA8; border-radius: 16px; padding: 22px; display: grid; gap: 10px; }
-.safety h3 { color: var(--note-ink); }
-.safety ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: .94rem; color: var(--ink); }
 </style>
 
 
@@ -679,72 +733,68 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 <header><div class="wrap">
   <a class="brand" href="#" aria-label="EME USA"><img src="img/logo.png" alt="EME USA"></a>
   <nav aria-label="Page sections">
+    <a href="#videos">Video</a>
     <a href="#details">How it works</a>
-    <a href="#compare">Compare</a>
+    <a href="#compare">Safety</a>
     <a href="#specs">Specs</a>
-    <a href="#policies">Shipping &amp; warranty</a>
     <a href="#faq">FAQ</a>
   </nav>
 </div></header>
 
 <main>
 <section class="hero" id="top"><div class="wrap">
-  <div class="mobile-head" aria-hidden="true">
-    <span class="eyebrow">8kW · Built-In 1.3 gal Tank · 12V/24V</span>
-    <div class="m-title">All-in-One 8kW Diesel Air Heater</div>
+  <div class="hero-head">
+    <span class="eyebrow">8kW Dry Heat · 1.3-Gal Tank (14–27 Hrs) · 12V/24V + AC Adapter</span>
+    <h1>All-in-One 8kW Diesel Air Heater</h1>
     <div class="price-row">
-      <span class="price">$249.99</span>
+      <div class="price">$249.99</div>
       <span class="ship-pill">Free US warehouse shipping</span>
     </div>
+    <p class="subhead">14 to 27 hours of dry forced-air heat for your shop, camper or blind — AC adapter and 12V/24V DC cable included.</p>
   </div>
 
   <div class="gallery">
     <div class="stage">
-      <img id="mainImg" src="img/f1.jpg?v=1" alt="Camouflage all-in-one diesel air heater with carry handle, fuel cap on top and LCD controller on the front">
+      <img id="mainImg" src="img/f1.jpg?v=3" alt="All-in-one 8kW camouflage diesel air heater with carry handle, built-in 1.3-gallon tank and front LCD panel">
       <button type="button" class="gal-nav prev" id="prevImg" aria-label="Previous product photo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button type="button" class="gal-nav next" id="nextImg" aria-label="Next product photo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <span class="gal-count" id="galCount" aria-live="polite">1 / 6</span>
+      <span class="gal-count" id="galCount" aria-live="polite">1 / 8</span>
     </div>
     <div class="thumbs" role="group" aria-label="Choose product photo">
-      <button type="button" data-src="img/f1.jpg?v=1" data-alt="Camouflage all-in-one diesel air heater with carry handle, fuel cap on top and LCD controller on the front" aria-label="Photo 1 of 6: Heater, front three-quarter view" aria-current="true"><img src="img/f1.jpg?v=1" alt=""></button>
-      <button type="button" data-src="img/f2.jpg?v=1" data-alt="The diesel heater running outside a camper, blowing warm air toward the door" aria-label="Photo 2 of 6: Running next to a camper" aria-current="false"><img src="img/f2.jpg?v=1" alt="" loading="lazy"></button>
-      <button type="button" data-src="img/f3.jpg?v=1" data-alt="Three ways to control it: Bluetooth app up to 98 ft, remote control up to 98 ft, and the LCD display" aria-label="Photo 3 of 6: App, remote and display controls" aria-current="false"><img src="img/f3.jpg?v=1" alt="" loading="lazy"></button>
-      <button type="button" data-src="img/f4.jpg?v=1" data-alt="Side view showing the camouflage panel, the warm air outlet and the LCD controller" aria-label="Photo 4 of 6: Side view with air outlet" aria-current="false"><img src="img/f4.jpg?v=1" alt="" loading="lazy"></button>
-      <button type="button" data-src="img/f5.jpg?v=1" data-alt="Front view of the warm air outlet and LCD controller" aria-label="Photo 5 of 6: Front view of the air outlet" aria-current="false"><img src="img/f5.jpg?v=1" alt="" loading="lazy"></button>
-      <button type="button" data-src="img/f6.jpg?v=1" data-alt="Camouflage side panel with the fuel level window" aria-label="Photo 6 of 6: Side panel with fuel level window" aria-current="false"><img src="img/f6.jpg?v=1" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f1.jpg?v=3" data-alt="All-in-one 8kW camouflage diesel air heater with carry handle, built-in 1.3-gallon tank and front LCD panel" aria-label="Photo 1 of 8: Studio overview & key ratings" aria-current="true"><img src="img/f1.jpg?v=3" alt=""></button>
+      <button type="button" data-src="img/f2.jpg?v=3" data-alt="Three power options: the included AC power adapter, a 12V/24V vehicle battery, or a portable power station" aria-label="Photo 2 of 8: 3 ways to power it: AC adapter, 12V/24V or power station" aria-current="false"><img src="img/f2.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f3.jpg?v=3" data-alt="Diagram showing sealed chamber blowing 8kW clean dry air indoors while combustion exhaust vents outdoors through insulated pipe and muffler" aria-label="Photo 3 of 8: How sealed dry heat & outdoor exhaust work" aria-current="false"><img src="img/f3.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f4.jpg?v=3" data-alt="Three control methods: Bluetooth smartphone app up to 98 feet, keychain remote up to 98 feet, and front LCD panel" aria-label="Photo 4 of 8: Bluetooth app, 98 ft remote & front LCD" aria-current="false"><img src="img/f4.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f5.jpg?v=3" data-alt="External wired CO alarm module alerting at 300 ppm and shutting the heater off automatically at 500 ppm" aria-label="Photo 5 of 8: CO alarm (300 ppm alert / 500 ppm auto shut-off)" aria-current="false"><img src="img/f5.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f6.jpg?v=3" data-alt="Close-up of side fuel-level sight window, braided exhaust heat-insulation sleeve, and gasketed fuel cap" aria-label="Photo 6 of 8: Fuel sight window, braided heat sleeve & gasketed cap" aria-current="false"><img src="img/f6.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f7.jpg?v=3" data-alt="Complete kit included in the box: heater, AC power adapter, 12V cable, exhaust pipe, muffler, heat sleeve, ducts, clamps, remote and CO module" aria-label="Photo 7 of 8: Complete kit in the box" aria-current="false"><img src="img/f7.jpg?v=3" alt="" loading="lazy"></button>
+      <button type="button" data-src="img/f8.jpg?v=3" data-alt="Portable footprint and key ratings summary: 8kW output, 14 to 27 hours per tank, 18.6 lb net weight, up to 9,842 ft altitude" aria-label="Photo 8 of 8: Key ratings & portable footprint" aria-current="false"><img src="img/f8.jpg?v=3" alt="" loading="lazy"></button>
     </div>
   </div>
 
   <div class="buy" id="buyBox">
-    <span class="eyebrow">8kW · Built-In 1.3 gal Tank · 12V/24V</span>
-    <h1>All-in-One 8kW Diesel Air Heater</h1>
-    <div class="price-row">
-      <div class="price">$249.99</div>
-      <span class="ship-pill">Free US warehouse shipping</span>
-    </div>
-    <p class="subhead">Dry heat for the shop, garage, camper or hunting blind — with no propane tanks to haul.</p>
-    <p class="lede">Heater, fuel pump and a 1.3 gal diesel tank in one box with a carry handle. It runs on 12V or 24V, blows warm, dry air into your space and sends its exhaust outside through a pipe.</p>
+    <p class="lede">Heater, fuel pump and a 1.3 gal (5 L) diesel tank pre-assembled in one 18.6 lb carry case. Burns diesel in a sealed chamber so warm, dry air enters your space while exhaust fumes exit outdoors through the insulated stainless pipe.</p>
 
     <div class="quick-specs" aria-label="Key specifications">
       <div class="qspec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>8kW Dry Forced-Air Heat</span>
+        <span>8kW Dry Heat · No Wet Walls</span>
       </div>
       <div class="qspec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12v11H6V8zm3-4h6v4H9V4z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Built-In 1.3 gal Diesel Tank</span>
+        <span>1.3-Gal Tank · 14–27 Hrs</span>
       </div>
       <div class="qspec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v12H7V7zm3-3h4v3h-4V4zm1 6l-1 3h4l-1 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>12V / 24V DC Power</span>
+        <span>12V/24V + AC Adapter</span>
       </div>
       <div class="qspec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8V3zm3 15h2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>App, Remote &amp; LCD Control</span>
+        <span>98 ft App, Remote &amp; LCD</span>
       </div>
     </div>
 
@@ -754,7 +804,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
           <input type="radio" name="pack" value="1" data-url="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k" data-total="249.99" data-label="1 heater" checked>
           <span class="pk">
             <span class="pk-top"><b>1 heater</b></span>
-            <small>Free US shipping · For your shop, garage or camper</small>
+            <small>Free US shipping · Complete kit w/ AC adapter &amp; 12V cable</small>
           </span>
           <span class="pt">$249.99</span>
         </label>
@@ -763,7 +813,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
           <span class="pk">
             <span class="pk-top"><b>2 heaters</b> <em>Most popular</em></span>
             <small>~$220.00 each · you save $59.99</small>
-            <span class="use-note">One for the shop &amp; one for the camper or the blind, or split with a hunting buddy</span>
+            <span class="use-note">Keep one in the garage/shop &amp; one for the camper or blind, or split with a buddy</span>
           </span>
           <span class="pt">$439.99</span>
         </label>
@@ -772,13 +822,13 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
           <span class="pk">
             <span class="pk-top"><b>4 heaters</b> <em class="best">Best value</em></span>
             <small>~$202.50 each · you save $189.97</small>
-            <span class="use-note">For ranches, hunting camps, crews or several outbuildings</span>
+            <span class="use-note">For ranches, hunting camps, work crews or multiple outbuildings</span>
           </span>
           <span class="pt">$809.99</span>
         </label>
       </fieldset>
-      <a id="buy"class="buy-btn" href="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k">Buy now · $249.99</a>
-      <p class="cta-meta">Encrypted checkout via Stripe · Remote control included.</p>
+      <a id="buy" class="buy-btn" href="https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k">Buy now · $249.99</a>
+      <p class="cta-meta">Encrypted checkout via Stripe (Cards, Apple Pay &amp; Google Pay) · Includes AC adapter, 12V/24V cable, remote &amp; CO module.</p>
       <div class="trust-row">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>US Warehouse</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-Day Guarantee</span>
@@ -787,93 +837,158 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     </div>
 
     <ul class="facts">
-      <li>8kW diesel air heater with a built-in 1.3 gal (5 L) tank.</li>
-      <li>Uses 0.18–0.35 L/h of diesel (about 0.05–0.09 gal/h), per the manufacturer.</li>
-      <li>Runs on 12V or 24V DC; controlled by Bluetooth app, remote or LCD panel.</li>
-      <li>CO alarm: alerts at 300 ppm and shuts the heater off at 500 ppm.</li>
-      <li>The exhaust must be routed outdoors through the included pipe.</li>
+      <li>14–27 hours of heat per 1.3 gal (5 L) tank at the rated 0.18–0.35 L/h burn rate.</li>
+      <li>Includes both an AC power adapter and a 12V/24V DC battery cable.</li>
+      <li>Bluetooth phone app + keychain remote work up to 98 ft (30 m) away, plus front LCD.</li>
+      <li>External wired CO alarm module alerts at 300 ppm and shuts the heater off at 500 ppm.</li>
+      <li>Exhaust pipe, muffler and braided thermal sleeve included to vent fumes outdoors.</li>
     </ul>
   </div>
 </div></section>
 
-<section class="band" id="details"><div class="wrap">
+<section class="band alt" id="videos"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">See It in Action</span>
+    <h2>Warm shop, zero propane tank runs</h2>
+    <p>Watch how the all-in-one box sets up on a garage floor with its built-in diesel tank, outdoor exhaust pipe and wireless remote.</p>
+  </div>
+  <div class="vspot">
+    <article class="vcard">
+      <div class="vframe">
+        <video preload="none" playsinline controls poster="img/v1_poster.jpg">
+          <source src="img/v1_taller_sin_propano_web.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="vplay" aria-label="Play video: Workshop heating without propane tanks">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <div class="vmeta">
+        <h3>Workshop heat without propane runs</h3>
+        <p>Built-in tank, AC adapter, remote control &amp; exhaust routed outside.</p>
+      </div>
+    </article>
+    <div class="vpoints">
+      <div class="vpoint">
+        <span class="vpoint-tag">No More Wet Walls</span>
+        <h3>Dry heat vs. damp propane fumes</h3>
+        <p>Burning unvented propane releases moisture straight into your garage, camper or blind — fogging windows, soaking bedding and rusting tools. Here, combustion stays sealed and vents outdoors through the stainless pipe, pushing only dry heated air inside.</p>
+      </div>
+      <div class="vpoint">
+        <span class="vpoint-tag">14 to 27 Hours Per Tank</span>
+        <h3>All-night warmth on 1.3 gallons of pump diesel</h3>
+        <p>Rated at 0.18–0.35 L/h (0.05–0.09 gal/h) with ≥ 90% combustion efficiency. Fill the built-in 5 L tank once at any gas station instead of swapping freezing 1 lb propane cylinders in the dark.</p>
+      </div>
+      <div class="vpoint">
+        <span class="vpoint-tag">Ready Out of the Box</span>
+        <h3>No fuel-line plumbing required</h3>
+        <p>Unlike split kit heaters that make you mount a separate plastic tank and wire a fuel pump, the tank, pump, chamber and LCD controller come factory-mounted inside one steel-and-PP case with a top carry handle.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="setup"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Simple Setup</span>
+    <h2>How you set it up in three steps</h2>
+    <p>Everything needed to route the exhaust, connect power and direct the warm air is included in the box.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <span class="step-num">Step 1 · Fuel</span>
+      <h3>Fill the built-in 1.3 gal tank</h3>
+      <p>Unscrew the top gasketed cap, pour in standard pump diesel and check the level anytime through the side sight window.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">Step 2 · Vent Outdoors</span>
+      <h3>Run the exhaust pipe outside</h3>
+      <p>Clamp on the stainless exhaust pipe, muffler and braided heat-insulation sleeve, and route the exhaust outdoors away from flammables.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">Step 3 · Power &amp; Control</span>
+      <h3>Plug into AC or 12V/24V &amp; press On</h3>
+      <p>Use the included AC adapter or the 12V/24V DC cable off-grid, then dial your heat from the LCD, remote or phone app.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="details"><div class="wrap">
   <div class="sec-head">
     <span class="kicker">How It Works</span>
-    <h2>One box, one tank, three ways to control it</h2>
-    <p>It burns diesel in a sealed chamber, pushes clean heated air out the front and sends the combustion exhaust out through its own pipe.</p>
+    <h2>One box, three power options, three ways to control it</h2>
+    <p>Built to move from your weekday garage workbench to a weekend camper, wall tent or hunting blind.</p>
   </div>
   <div class="feature-grid">
     <article class="fcard">
-      <figure><img src="img/z1_camper.jpg" alt="Diesel heater blowing warm air next to a camper door" loading="lazy"></figure>
+      <figure><img src="img/z1_power.jpg" alt="All-in-one diesel heater sitting on a garage workbench powered through the included AC adapter" loading="lazy"></figure>
       <div class="fbody">
         <span class="fnum">1</span>
-        <h3>The tank is built in</h3>
-        <p>Heater, fuel pump and a 1.3 gal (5 L) diesel tank sit in one box with a carry handle. Fill it, connect power and run the exhaust pipe outside. No propane cylinders to swap.</p>
+        <h3>AC adapter and 12V/24V DC cable included</h3>
+        <p>Heater, fuel pump and a 1.3 gal (5 L) tank come pre-assembled in one carry case. Power it with the included AC power adapter, or hook the DC cable to a 12V/24V battery.</p>
       </div>
     </article>
     <article class="fcard">
-      <figure><img src="img/z2_app.jpg" alt="Phone showing the heater control app" loading="lazy"></figure>
+      <figure><img src="img/z2_dryheat.jpg" alt="Diesel heater running with a portable power station inside a camp shelter providing dry forced-air warmth" loading="lazy"></figure>
       <div class="fbody">
         <span class="fnum">2</span>
-        <h3>Start it from your phone</h3>
-        <p>The Bluetooth app works up to about 98 ft (30 m) away, so you can turn the heat on or change the setting without walking over to the heater.</p>
+        <h3>14–27 hours of dry heat on one tank</h3>
+        <p>Diesel burns inside a sealed chamber while the exhaust vents outdoors. The warm air it blows into your space never mixes with the combustion gases, so it does not add the water vapor that open-flame propane heaters release indoors.</p>
       </div>
     </article>
     <article class="fcard">
-      <figure><img src="img/z3_remote.jpg" alt="Hand holding the remote control in front of a snow-covered camper" loading="lazy"></figure>
+      <figure><img src="img/z3_controls.jpg" alt="Smartphone running the Bluetooth heater control app from inside a vehicle" loading="lazy"></figure>
       <div class="fbody">
         <span class="fnum">3</span>
-        <h3>A remote in the box</h3>
-        <p>The included remote also reaches about 98 ft (30 m). Plus, minus and off: nothing to learn.</p>
+        <h3>Pre-warm the shop from 98 ft away</h3>
+        <p>Turn the heater on or adjust output from up to 98 ft (30 m) using the Bluetooth phone app or the included keychain remote — without stepping out of the truck cab or sleeping bag.</p>
       </div>
     </article>
     <article class="fcard">
-      <figure><img src="img/z4_display.jpg" alt="LCD controller on the front of the heater" loading="lazy"></figure>
+      <figure><img src="img/z4_safety.jpg" alt="Front LCD display controller mounted on the diesel heater in a garage workshop" loading="lazy"></figure>
       <div class="fbody">
         <span class="fnum">4</span>
-        <h3>LCD panel on the heater</h3>
-        <p>Set the heat and read the status on the LCD controller mounted on the front. A window on the side shows the fuel level.</p>
+        <h3>Wired CO sensor, heat sleeve &amp; sight glass</h3>
+        <p>Includes an external CO alarm module on an extension cable (alerts at 300 ppm, auto-shuts off at 500 ppm), a braided exhaust insulation sleeve, a gasketed fuel cap and a side fuel-level window.</p>
       </div>
     </article>
   </div>
 </div></section>
 
-<section class="band alt" id="compare"><div class="wrap">
+<section class="band" id="compare"><div class="wrap">
   <div class="sec-head">
     <span class="kicker">Honest Heater Guide</span>
     <h2>Know where it fits — and how to run it safely</h2>
-    <p>This is a fuel-burning heater. It is the right tool when you can route the exhaust pipe outdoors and have 12V or 24V power on hand.</p>
+    <p>This is a real diesel-burning air heater. Use it wherever you can route the exhaust pipe cleanly outdoors and keep the housing dry.</p>
   </div>
 
   <div class="fit-grid">
     <div class="fit-card yes">
       <h3>✓ Built for</h3>
       <ul>
-        <li>Garages, workshops, sheds and barns</li>
-        <li>Campers, RVs, vans and truck cabs</li>
-        <li>Hunting blinds, wall tents and ice-fishing shanties</li>
-        <li>Cabins and job sites with 12V/24V power or an outlet</li>
+        <li>Garages, workshops, tool sheds and barns</li>
+        <li>Campers, RVs, vans, overland rigs and truck sleeper cabs (12V/24V DC)</li>
+        <li>Hunting blinds, wall tents with stove jacks and ice-fishing shanties</li>
+        <li>Off-grid cabins, job-site trailers and power-outage garage backup</li>
       </ul>
     </div>
     <div class="fit-card no">
       <h3>✕ Not designed for</h3>
       <ul>
-        <li>Any space where the exhaust pipe cannot be routed outdoors</li>
-        <li>Fuels other than diesel (no gasoline or kerosene)</li>
-        <li>Sitting out in rain or snow: the unit is not waterproof</li>
-        <li>Areas with flammable vapors or dust</li>
+        <li>Any closed room where the exhaust pipe cannot be routed outdoors</li>
+        <li>Fuels other than diesel (never use gasoline, kerosene or waste oil)</li>
+        <li>Sitting uncovered out in rain or snow (housing is not waterproof)</li>
+        <li>Areas with flammable vapors, spray booths or heavy combustible dust</li>
       </ul>
     </div>
   </div>
 
   <div class="safety">
-    <h3>Safety first</h3>
+    <h3>Safety first — fuel-burning heater rules</h3>
     <ul>
-      <li>Always route the exhaust pipe outdoors and keep the area ventilated. Exhaust contains carbon monoxide.</li>
-      <li>The exhaust pipe gets very hot: keep it away from anything that can burn.</li>
-      <li>Switch the heater off before refueling.</li>
-      <li>Let it finish its cool-down cycle before disconnecting power.</li>
-      <li>Read and follow the manual that comes in the box before the first use.</li>
+      <li>Always route the exhaust pipe completely outdoors and keep the space ventilated. Combustion exhaust contains carbon monoxide (CO).</li>
+      <li>Wrap the included braided heat-insulation sleeve where needed and keep the hot exhaust pipe clear of wood, fabric, wiring or plastic.</li>
+      <li>Place the included wired CO alarm module inside your heated zone, and always use an independent battery CO detector where people sleep.</li>
+      <li>Switch the heater off before refueling, and let it finish its automatic cool-down fan cycle before disconnecting power.</li>
     </ul>
   </div>
 
@@ -882,85 +997,100 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
       <thead>
         <tr>
           <th scope="col">Feature</th>
-          <th scope="col" class="ours">EME Diesel Air Heater</th>
+          <th scope="col" class="ours">EME 8kW Diesel Heater</th>
           <th scope="col">Portable Propane Heater</th>
           <th scope="col">Electric Space Heater</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Fuel</th>
-          <td class="ours">Diesel, built-in 1.3 gal tank</td>
-          <td>Propane cylinders to swap</td>
+          <th scope="row">Indoor moisture &amp; odor</th>
+          <td class="ours">Dry warm air — exhaust is piped outdoors</td>
+          <td>Releases water vapor (wet walls &amp; condensation)</td>
+          <td>Dry air, limited throw</td>
+        </tr>
+        <tr>
+          <th scope="row">Exhaust handling</th>
+          <td class="ours">Sealed chamber, piped outdoors w/ muffler</td>
+          <td>Combustion products stay in the room</td>
           <td>None</td>
         </tr>
         <tr>
-          <th scope="row">Power needed</th>
-          <td class="ours">12V/24V DC or wall adapter</td>
-          <td>None</td>
-          <td>120V wall outlet</td>
+          <th scope="row">Fuel &amp; runtime</th>
+          <td class="ours">1.3 gal diesel built in (~14–27 hrs per fill)</td>
+          <td>1 lb or 20 lb propane cylinders to swap</td>
+          <td>Grid electricity only</td>
         </tr>
         <tr>
-          <th scope="row">Exhaust</th>
-          <td class="ours">Piped outdoors</td>
-          <td>Usually released into the room</td>
-          <td>None</td>
+          <th scope="row">Power versatility</th>
+          <td class="ours">12V/24V DC cable + AC adapter included</td>
+          <td>No power, no circulation fan</td>
+          <td>Requires 120V wall outlet (1,500W draw)</td>
         </tr>
         <tr>
-          <th scope="row">Controls</th>
-          <td class="ours">App, remote and LCD panel</td>
-          <td>Knob on the heater</td>
-          <td>Varies</td>
-        </tr>
-        <tr>
-          <th scope="row">Best for</th>
-          <td class="ours">Shops, campers and blinds away from an outlet</td>
-          <td>Short jobs in ventilated areas</td>
-          <td>Rooms with grid power</td>
+          <th scope="row">Controls &amp; CO shut-off</th>
+          <td class="ours">98 ft App + Remote + LCD · 300/500 ppm CO module</td>
+          <td>Manual dial on unit · low-oxygen tip switch</td>
+          <td>On-unit buttons or basic remote</td>
         </tr>
       </tbody>
     </table>
   </div>
 </div></section>
 
-<section class="band" id="specs"><div class="wrap">
+<section class="band alt" id="specs"><div class="wrap">
   <div class="sec-head">
-    <span class="kicker">Measurements &amp; Build</span>
-    <h2>Specifications</h2>
-    <p>At 18.6 lb with accessories, it carries by the handle from the truck to the shop or the blind.</p>
+    <span class="kicker">What's in the Box &amp; Specs</span>
+    <h2>Complete kit &amp; technical specifications</h2>
+    <p>At 18.6 lb complete, carry it by the top handle from your garage workbench to your truck or camp setup.</p>
   </div>
   <div class="specs-layout">
     <div class="dim-card">
-      <img src="img/f6.jpg?v=1" alt="Side view of the heater with the camouflage panel and fuel level window" loading="lazy">
+      <img src="img/f7.jpg?v=3" alt="All included components laid out: diesel heater, exhaust pipe, braided heat sleeve, intake pipe, air filter, muffler, clamps, hangers, screws, rotating louver, AC power adapter, 12V cable, remote, warm-air duct, feet, CO module and manual" loading="lazy">
       <div class="box-note">
-        <strong>In the box</strong>
-        <span>Heater with built-in tank, exhaust pipe and muffler, warm-air duct, remote control, power cable, AC adapter, mounting hardware and manual.</span>
+        <strong>Everything included in the box</strong>
+        <ul class="box-list">
+          <li>1 × 8kW Heater (1.3 gal tank)</li>
+          <li>1 × AC Power Adapter</li>
+          <li>1 × DC 12V/24V Power Cable</li>
+          <li>1 × Wired CO Alarm Module</li>
+          <li>1 × Remote Control (98 ft)</li>
+          <li>1 × Stainless Exhaust Pipe</li>
+          <li>1 × Braided Heat Sleeve</li>
+          <li>1 × Exhaust Muffler + Hangers</li>
+          <li>1 × Intake Pipe + Air Filter</li>
+          <li>1 × Warm-Air Duct + 360° Louver</li>
+          <li>6 × Clamps + Quick Connector</li>
+          <li>4 × Feet, Hardware &amp; Manual</li>
+        </ul>
       </div>
     </div>
     <div class="specs">
       <table>
-        <tr><th scope="row">Type</th><td>All-in-one portable diesel air heater</td></tr>
+        <tr><th scope="row">Type</th><td>All-in-one portable diesel air heater (pre-assembled)</td></tr>
         <tr><th scope="row">Heating power</th><td>8kW (rated by the manufacturer)</td></tr>
-        <tr><th scope="row">Fuel</th><td>Diesel only</td></tr>
-        <tr><th scope="row">Fuel tank</th><td>Built in, 1.3 gal (5 L)</td></tr>
-        <tr><th scope="row">Fuel consumption</th><td>0.18–0.35 L/h (about 0.05–0.09 gal/h)</td></tr>
-        <tr><th scope="row">Combustion efficiency</th><td>≥ 90%</td></tr>
-        <tr><th scope="row">Power</th><td>DC 12V–24V; AC adapter for a wall outlet</td></tr>
-        <tr><th scope="row">Controls</th><td>Bluetooth app, remote control, LCD panel</td></tr>
-        <tr><th scope="row">Control range</th><td>Up to 98 ft (30 m), app and remote</td></tr>
-        <tr><th scope="row">Noise</th><td>≤ 75 dB</td></tr>
-        <tr><th scope="row">CO alarm</th><td>Alert at 300 ppm, automatic shut-off at 500 ppm</td></tr>
-        <tr><th scope="row">Other protections</th><td>Overheat protection, leak-proof fuel cap, fuel level window</td></tr>
+        <tr><th scope="row">Fuel</th><td>Diesel only (standard pump diesel)</td></tr>
+        <tr><th scope="row">Built-in fuel tank</th><td>1.3 gal (5 L) with side level window &amp; sealed cap</td></tr>
+        <tr><th scope="row">Fuel consumption</th><td>0.18–0.35 L/h (0.05–0.09 gal/h)</td></tr>
+        <tr><th scope="row">Estimated runtime</th><td>~14 to 27 hours per full 1.3-gal tank (by setting)</td></tr>
+        <tr><th scope="row">Combustion efficiency</th><td>≥ 90% (sealed heat-exchanger chamber)</td></tr>
+        <tr><th scope="row">Power options</th><td>DC 12V–24V cable + AC power adapter (both included)</td></tr>
+        <tr><th scope="row">Controls</th><td>Bluetooth app, keychain remote &amp; front LCD panel</td></tr>
+        <tr><th scope="row">Wireless range</th><td>Up to 98 ft (30 m) via Bluetooth app or remote</td></tr>
+        <tr><th scope="row">CO alarm module</th><td>External wired sensor: 300 ppm alert, 500 ppm auto shut-off</td></tr>
+        <tr><th scope="row">Safety protections</th><td>Overheat shut-off, braided exhaust heat sleeve, gasketed fuel cap</td></tr>
+        <tr><th scope="row">Noise level</th><td>≤ 75 dB (exhaust muffler included)</td></tr>
         <tr><th scope="row">Working altitude</th><td>Up to 9,842 ft (3,000 m)</td></tr>
+        <tr><th scope="row">Carton footprint</th><td>18.2 × 12.1 × 16.4 in (463 × 307 × 417 mm)</td></tr>
         <tr><th scope="row">Net weight</th><td>18.6 lb (8.45 kg), accessories included</td></tr>
-        <tr><th scope="row">Finish</th><td>Camouflage panels, black housing</td></tr>
+        <tr><th scope="row">Finish</th><td>Camouflage side panels, matte black steel &amp; PP housing</td></tr>
         <tr><th scope="row">Model</th><td>CY5004</td></tr>
       </table>
     </div>
   </div>
 </div></section>
 
-<section class="band alt" id="policies"><div class="wrap">
+<section class="band" id="policies"><div class="wrap">
   <div class="sec-head">
     <span class="kicker">Buy With Confidence</span>
     <h2>Shipping, returns &amp; warranty</h2>
@@ -977,7 +1107,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     <div class="pcard">
       <div class="pcard-head">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Delivery time</h3>
+        <h3>Fast US delivery</h3>
       </div>
       <p>Orders ship from a US warehouse and arrive in 3 to 5 business days. If yours ever runs late, we email you an updated date and you can cancel for a full refund.</p>
     </div>
@@ -986,7 +1116,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4m-4 4h11a4 4 0 010 8h-1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>30-day money-back guarantee</h3>
       </div>
-      <p>Not the right heater for your space? Email info@eme-usa.shop within 30 days of delivery for return approval. Send it back unused or lightly used, with the fuel tank emptied and all accessories, for a full refund. Return shipping is paid by the buyer unless it arrived damaged, defective or wrong — in that case we cover everything.</p>
+      <p>Not the right heater for your setup? Email info@eme-usa.shop within 30 days of delivery for return approval. Send it back unused or lightly used, with the diesel tank completely emptied and all accessories, for a full refund. Return shipping is paid by the buyer unless it arrived damaged, defective or wrong — in that case we cover everything.</p>
     </div>
     <div class="pcard">
       <div class="pcard-head">
@@ -998,28 +1128,29 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap">
+<section class="band alt" id="faq"><div class="wrap">
   <div class="sec-head">
     <span class="kicker">Answers Before You Buy</span>
     <h2>Common questions</h2>
   </div>
   <div class="faq">
-    <details open><summary>Does it need propane?</summary><p>No. It burns diesel from its own built-in 1.3 gal (5 L) tank. Use diesel only.</p></details>
-    <details><summary>Where does the exhaust go?</summary><p>Outside. The combustion exhaust leaves through the included exhaust pipe, which you route outdoors through a wall, a floor port, a window gap or a stove jack. Only the heated air goes into your space. Never run it with the exhaust ending indoors.</p></details>
-    <details><summary>How do I power it?</summary><p>It runs on 12V or 24V DC, such as a vehicle or leisure battery or a power station. An AC adapter lets you use a wall outlet in a garage or shop.</p></details>
-    <details><summary>How much diesel does it use?</summary><p>The manufacturer rates it at 0.18–0.35 L/h (about 0.05–0.09 gal/h), depending on the heat setting and how cold it is.</p></details>
-    <details><summary>Does it have a carbon monoxide alarm?</summary><p>Yes. The manufacturer lists a CO alarm that alerts at 300 ppm and shuts the heater off at 500 ppm. It is a backup, not a substitute for routing the exhaust outside and using a separate CO detector where people sleep.</p></details>
-    <details><summary>How loud is it?</summary><p>It is rated at 75 dB or less. You will hear the fan and a ticking fuel pump while it runs.</p></details>
-    <details><summary>Can I control it from my phone?</summary><p>Yes, over Bluetooth up to about 98 ft (30 m). A remote control is also included, and there is an LCD panel on the heater.</p></details>
-    <details><summary>Can I leave it out in rain or snow?</summary><p>No. Keep the heater itself dry and under cover; it is not waterproof.</p></details>
+    <details open><summary>Does it need propane cylinders?</summary><p>No. It runs on standard pump diesel from its own built-in 1.3 gal (5 L) tank, so there are no 1 lb or 20 lb propane bottles to haul, freeze up or swap.</p></details>
+    <details><summary>How long does one 1.3-gallon tank of diesel last?</summary><p>At the manufacturer's rated burn rate of 0.18–0.35 L/h (0.05–0.09 gal/h), a full 5 L (1.3 gal) tank runs for roughly 14 hours on high output up to about 27 hours on low maintenance heat.</p></details>
+    <details><summary>Where does the exhaust go, and does it add moisture indoors?</summary><p>The combustion exhaust exits outdoors through the included stainless exhaust pipe and muffler (which you route outside through a wall port, floor gap, window board or tent stove jack). Combustion happens in a sealed chamber, so when the exhaust is routed outdoors correctly the heater blows only warm air into the room and adds no combustion moisture.</p></details>
+    <details><summary>Does it run on AC power or on 12V?</summary><p>Both. The box includes an AC power adapter, plus a 12V/24V DC power cable for vehicle batteries, deep-cycle leisure batteries and portable power stations.</p></details>
+    <details><summary>How does the included carbon monoxide (CO) alarm work?</summary><p>The kit includes an external wired CO sensor module with an extension cable so you can place it in your heated space. It sounds an alert at 300 ppm and triggers automatic heater shut-off at 500 ppm. Always use it as a backup to proper outdoor exhaust routing and a standalone battery CO detector where people sleep.</p></details>
+    <details><summary>What comes in the box?</summary><p>Everything needed to run: the all-in-one 8kW heater, AC power adapter, 12V/24V DC two-pin cable, wireless remote, wired CO module, stainless exhaust pipe, muffler, braided heat-insulation sleeve, air intake pipe, air intake filter, warm-air duct, rotating air louver, quick connector, 6 pipe clamps, 2 exhaust hangers, 4 mounting feet, screws/bolts and manual.</p></details>
+    <details><summary>How loud is it?</summary><p>It is rated at ≤ 75 dB and includes an exhaust muffler. While running, you hear steady forced-air fan flow and a soft rhythmic pulse from the internal fuel pump.</p></details>
+    <details><summary>Can I leave the heater sitting outside in rain or snow?</summary><p>No. Keep the main heater housing under dry cover (inside your shop, camper, porch shelter or tent while piping the exhaust outdoors, or ducting warm air in from a covered spot). The electronics are not waterproof.</p></details>
+    <details><summary>Why do buyers pick the 2-pack or 4-pack?</summary><p>Many owners keep one unit plugged into the home garage/shop and a second dedicated to their camper, truck or hunting blind — or split a 2-pack with a hunting partner to save $59.99 ($220 each). The 4-pack saves $189.97 for ranches, work crews and outbuildings.</p></details>
   </div>
 
   <div class="closing">
     <div>
-      <h2>Done hauling propane tanks?</h2>
-      <p>Ships free from a US warehouse · 30-day money-back guarantee · 1-year warranty included.</p>
+      <h2>Done hauling propane tanks and wiping wet walls?</h2>
+      <p>Ships free from a US warehouse · Complete kit · 30-day guarantee &amp; 1-year warranty.</p>
     </div>
-    <a class="closing-btn" href="#buyBox">Get yours · $249.99</a>
+    <a class="closing-btn" id="closingBuy" href="#buyBox">Choose your pack · $249.99</a>
   </div>
 </div></section>
 </main>
@@ -1027,6 +1158,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 <footer><div class="wrap">
   <span>© 2026 EME USA · <a href="mailto:info@eme-usa.shop">info@eme-usa.shop</a></span>
   <nav aria-label="Quick links">
+    <a href="#videos">Video</a>
     <a href="#specs">Specs</a>
     <a href="#policies">Shipping &amp; returns</a>
     <a href="#faq">FAQ</a>
@@ -1036,7 +1168,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 <div class="sticky-bar" id="stickyBar" aria-hidden="true">
   <div class="wrap">
     <div class="sticky-info">
-      <span class="sticky-title" id="stickyPack">All-in-One 8kW Diesel Air Heater</span>
+      <span class="sticky-title" id="stickyPack">All-in-One 8kW Diesel Air Heater (1 heater)</span>
       <span class="sticky-sub" id="stickyPrice">$249.99 · Free US shipping</span>
     </div>
     <button type="button" class="sticky-btn" id="stickyBuy">Buy now · $249.99</button>
@@ -1050,8 +1182,8 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumbs button'));
   var idx = 0;
 
-  function showSlide(n) {
-    idx = (n + thumbs.length) % thumbs.length;
+  function showSlide(k) {
+    idx = (k + thumbs.length) % thumbs.length;
     var b = thumbs[idx];
     main.src = b.dataset.src;
     main.alt = b.dataset.alt;
@@ -1069,7 +1201,6 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   if (prev) prev.addEventListener('click', function () { showSlide(idx - 1); });
   if (next) next.addEventListener('click', function () { showSlide(idx + 1); });
 
-  /* Touch swipe on main gallery stage */
   var stage = document.querySelector('.stage');
   var touchX = 0;
   if (stage) {
@@ -1084,11 +1215,11 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     }, { passive: true });
   }
 
-  /* Pack switcher preserving channel attribution (?c=...) if present */
   var buy = document.getElementById('buy');
   var stickyBuy = document.getElementById('stickyBuy');
   var stickyPack = document.getElementById('stickyPack');
   var stickyPrice = document.getElementById('stickyPrice');
+  var closingBuy = document.getElementById('closingBuy');
   var pack1Url = buy ? buy.getAttribute('href') : 'https://buy.stripe.com/5kQaEW6fTbe13qz7vves00k';
 
   function withChannel(rawUrl) {
@@ -1111,6 +1242,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
       if (stickyBuy) stickyBuy.textContent = label;
       if (stickyPack) stickyPack.textContent = 'All-in-One 8kW Diesel Air Heater (' + (r.dataset.label || r.value) + ')';
       if (stickyPrice) stickyPrice.textContent = '$' + r.dataset.total + ' · Free US shipping';
+      if (closingBuy) closingBuy.textContent = 'Choose your pack · $' + r.dataset.total;
     });
   });
 
@@ -1118,7 +1250,6 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     stickyBuy.addEventListener('click', function () { buy.click(); });
   }
 
-  /* Sticky bar visibility: shows after scrolling past #buy (or on mobile once scrolling starts while #buy is offscreen) */
   var stickyBar = document.getElementById('stickyBar');
   function updateSticky() {
     if (!stickyBar || !buy) return;
@@ -1132,7 +1263,6 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   window.addEventListener('resize', updateSticky, { passive: true });
   updateSticky();
 
-  /* Video cards: lazy play on overlay click, pause sibling videos */
   var vcards = Array.prototype.slice.call(document.querySelectorAll('.vcard'));
   vcards.forEach(function (card) {
     var vid = card.querySelector('video');
