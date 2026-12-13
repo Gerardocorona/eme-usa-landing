@@ -689,7 +689,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     <span class="eyebrow">Hood · Face Mask · Neck Gaiter</span>
     <div class="m-title">3-in-1 Fleece Balaclava Hood</div>
     <div class="price-row">
-      <span class="price">$50.99</span>
+      <span class="price">from $29.99</span>
       <span class="ship-pill">Free tracked shipping</span>
     </div>
   </div>
@@ -719,8 +719,8 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
     <span class="eyebrow">Hood · Face Mask · Neck Gaiter</span>
     <h1>3-in-1 Fleece Balaclava Hood</h1>
     <div class="price-row">
-      <div class="price">$50.99</div>
-      <span class="ship-pill">Free tracked shipping</span>
+      <div class="price">$49.99</div>
+      <span class="ship-pill">Two-pack · Free tracked shipping</span>
     </div>
     <p class="subhead">One pull-on piece covers your head, face and neck when the wind is up.</p>
     <p class="lede">A thick polyester-fleece hood with a built-in face mask and neck gaiter. Polar fleece outside, plush fleece lining inside, and a drawstring toggle to close it around your face.</p>
@@ -744,9 +744,22 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
       </div>
     </div>
 
+    <fieldset class="packs">
+      <legend>Choose your pack</legend>
+      <label>
+        <input type="radio" name="pack" value="1" data-total="29.99" data-label="One balaclava">
+        <span class="pk"><span class="pk-top"><strong>One balaclava</strong></span><small>Free tracked shipping</small></span>
+        <span class="pt">$29.99</span>
+      </label>
+      <label>
+        <input type="radio" name="pack" value="2" data-total="49.99" data-label="Two balaclavas" data-url="https://buy.stripe.com/3cIeVcaw94PD2mv4jjes00p" checked>
+        <span class="pk"><span class="pk-top"><strong>Two balaclavas</strong><em class="best">Best value</em></span><small>$25.00 each. One for you, one to give.</small></span>
+        <span class="pt">$49.99</span>
+      </label>
+    </fieldset>
 
     <div class="cta">
-      <a id="buy" class="buy-btn" href="https://buy.stripe.com/6oU3cu33Ha9X0en177es00n">Buy now · $50.99</a>
+      <a id="buy" class="buy-btn" href="https://buy.stripe.com/6oU3cu7jXdm9bX59DDes00o">Buy now · $49.99</a>
       <p class="cta-meta">Encrypted checkout via Stripe · Arrives in 9 to 16 days</p>
       <div class="trust-row">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Tracked Delivery</span>
@@ -906,7 +919,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
       <h2>Ready for the next cold morning?</h2>
       <p>Free tracked shipping · 30-day money-back guarantee.</p>
     </div>
-    <a class="closing-btn" href="#buyBox">Get yours · $50.99</a>
+    <a class="closing-btn" href="#buyBox">Get yours · from $29.99</a>
   </div>
 </div></section>
 </main>
@@ -924,9 +937,9 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   <div class="wrap">
     <div class="sticky-info">
       <span class="sticky-title" id="stickyPack">3-in-1 Fleece Balaclava Hood</span>
-      <span class="sticky-sub" id="stickyPrice">$50.99 · Free shipping</span>
+      <span class="sticky-sub" id="stickyPrice">$49.99 · Free shipping</span>
     </div>
-    <button type="button" class="sticky-btn" id="stickyBuy">Buy now · $50.99</button>
+    <button type="button" class="sticky-btn" id="stickyBuy">Buy now · $49.99</button>
   </div>
 </div>
 
@@ -976,7 +989,7 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
   var stickyBuy = document.getElementById('stickyBuy');
   var stickyPack = document.getElementById('stickyPack');
   var stickyPrice = document.getElementById('stickyPrice');
-  var pack1Url = buy ? buy.getAttribute('href') : 'https://buy.stripe.com/6oU3cu33Ha9X0en177es00n';
+  var pack1Url = buy ? buy.getAttribute('href') : 'https://buy.stripe.com/6oU3cu7jXdm9bX59DDes00o';
 
   function withChannel(rawUrl) {
     var c = new URLSearchParams(location.search).get('c');
@@ -1044,7 +1057,8 @@ footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
 })();
 </script>
 
-<script>(function(){var d={content_ids:['ficha-569'],content_name:'3-in-1 Fleece Balaclava Hood',content_type:'product',value:50.99,currency:'USD'},t={contents:[{content_id:'ficha-569',content_name:'3-in-1 Fleece Balaclava Hood',content_type:'product',quantity:1,price:50.99}],value:50.99,currency:'USD'};if(window.fbq)fbq('track','ViewContent',d);if(window.ttq)ttq.track('ViewContent',t);var b=document.getElementById('buy');if(b)b.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',d);if(window.ttq)ttq.track('InitiateCheckout',t);});})();</script>
+<script>(function(){var pr=document.querySelector('#buyBox .price'),pl=document.querySelector('#buyBox .ship-pill');document.querySelectorAll('input[name=pack]').forEach(function(x){x.addEventListener('change',function(){if(pr)pr.textContent='$'+x.dataset.total;if(pl)pl.textContent=(x.value==='2'?'Two-pack':'Single')+' · Free tracked shipping';});});var r=document.querySelector('input[name=pack]:checked');if(r)r.dispatchEvent(new Event('change'));})();</script>
+<script>(function(){var d={content_ids:['ficha-569'],content_name:'3-in-1 Fleece Balaclava Hood',content_type:'product',value:29.99,currency:'USD'},t={contents:[{content_id:'ficha-569',content_name:'3-in-1 Fleece Balaclava Hood',content_type:'product',quantity:1,price:29.99}],value:29.99,currency:'USD'};if(window.fbq)fbq('track','ViewContent',d);if(window.ttq)ttq.track('ViewContent',t);var b=document.getElementById('buy');if(b)b.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',d);if(window.ttq)ttq.track('InitiateCheckout',t);});})();</script>
 <script>(function(){var c=new URLSearchParams(location.search).get('c');if(!c||!/^[a-z0-9_-]{1,20}$/.test(c))return;document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('client_reference_id','c_'+c);a.href=u.toString();});})();</script>
 </body>
 </html>
